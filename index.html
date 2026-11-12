@@ -248,7 +248,7 @@ ID={n:r.nombre,a:r.apellido,c:r.curso,k:UID};$('#gate').hidden=true;$('#who').te
 function pr(){const L=ord().filter(r=>FL<0||r.seccion==FL);
 $('#dpb').innerHTML=`<p>Ver: ${['Todas','Sección 1','Sección 2','Sección 3'].map((x,i)=>`<button class="btn" onclick="FL=${i-1};pr()">${x}</button>`).join('')}</p><p>${L.length} estudiantes. Ganador: <b>${L[0]?h(L[0].nombre+' '+L[0].apellido):'—'}</b></p><button class="btn" onclick="csv()">Exportar CSV</button><div style="overflow-x:auto"><table><tr><th>#</th><th>Estudiante</th><th>Curso</th><th>Sección</th><th>Puntos</th><th>Aciertos 1.er intento</th><th>Errores</th><th>Estado</th><th>Actividad</th></tr>${L.map((r,i)=>`<tr class="r" onclick="det('${h(r.id)}')"><td>${i+1}</td><td>${h(r.nombre+' '+r.apellido)}</td><td>${h(r.curso)}</td><td>${typeof r.seccion=='number'?h(r.seccion+1):'-'}</td><td><b>${h(r.puntos)}</b>/60</td><td>${h(r.aciertos)}/5</td><td>${h(r.errores)}</td><td>${r.fin?'Terminó':'En curso'}</td><td>${h(new Date(r.ts||0).toLocaleString())}</td></tr>`).join('')}</table></div><div id="dd"></div>`;if(SEL)det(SEL)}
 /* ===== Versión GitHub: resultados a Google Sheets (Apps Script) ===== */
-const URL_SCRIPT='https://script.google.com/macros/s/AKfycbxkBRyxM44NA4A_84qgxJ7mRkEocuyXJxDxjUgI9pTLPm6Px9_BIa1CrYhSwJfre-DCHw/exec';
+const URL_SCRIPT='https://script.google.com/macros/s/AKfycbx2sz8bpbG384ywmAmqUXzM35BikhJCToaoqjtIJiqJ5o5srHrrUh6Q7lNzHoaOhSqv/exec';
 function save(){if(!ID)return;clearTimeout(tm);tm=setTimeout(async()=>{const s=$('#svs');
 try{localStorage.setItem('pa_est',JSON.stringify({ID,seccion:LOCK,st:st[LOCK],dt:DT[LOCK]}))}catch(e){}
 if(URL_SCRIPT.startsWith('PEGA')){s.textContent='Modo prueba: falta conectar la hoja de Google.';return}
