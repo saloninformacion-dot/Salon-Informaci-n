@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crear con criterio: guía para usar la IA en la creación cultural</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mute:#55606e;--line:#d5dae1;--blue:#24509f;--green:#2e7d4f;--gbg:#e3f2e9;--amber:#a67200;--abg:#fff3cf;--red:#b93228;--rbg:#fbe3e0;--ok:#e3f2e9;--bad:#fbe3e0}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b222b;--ink:#e8ecf1;--mute:#a4afbd;--line:#334050;--blue:#7fa6ee;--green:#6fcf97;--gbg:#183324;--amber:#f2c14e;--abg:#3a2f10;--red:#f08a80;--rbg:#3d1d1a;--ok:#183324;--bad:#3d1d1a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header,main,footer{max-width:760px;margin:0 auto;padding:0 20px}
+header{padding-top:36px;padding-bottom:12px}
+h1{font:700 2.1rem/1.15 Georgia,"Times New Roman",serif;margin:0 0 10px}
+h2{font:700 1.4rem/1.25 Georgia,serif;margin:0 0 10px}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.lead{color:var(--mute);margin:0 0 18px}
+.light{display:inline-flex;gap:6px;vertical-align:middle;margin-right:10px}
+.light i{width:14px;height:14px;border-radius:50%;display:block}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+nav button{flex:1 1 150px;text-align:left;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-size:.92rem;cursor:pointer}
+nav button b{display:block}
+nav button[aria-selected=true]{border-color:var(--blue);box-shadow:inset 0 -3px 0 var(--blue)}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:24px}
+section[hidden]{display:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:var(--ok);border-color:var(--green)}
+.opt.bad{background:var(--bad);border-color:var(--red)}
+.fb{margin:8px 0 0;color:var(--mute);font-size:.95rem}
+.score{font-weight:700;margin-top:14px}
+.sem{display:grid;gap:10px;margin:14px 0}
+.sem div{border-left:8px solid;border-radius:6px;padding:12px 14px}
+.sem .g{background:var(--gbg);border-color:var(--green)}.sem .y{background:var(--abg);border-color:var(--amber)}.sem .r{background:var(--rbg);border-color:var(--red)}
+.sem strong{display:block}
+.sem p{margin:2px 0 0;font-size:.95rem}
+label{display:block;font-weight:600;margin:14px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+textarea{min-height:70px}
+.go{margin-top:16px;padding:11px 18px;border:0;border-radius:8px;background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+@media(prefers-color-scheme:dark){.go{color:#0b1220}}
+.go.alt{background:transparent;color:var(--blue);border:1px solid var(--blue);margin-left:8px}
+.out{margin-top:16px;padding:14px;border:1px dashed var(--blue);border-radius:8px;white-space:pre-wrap;background:var(--bg)}
+.sent{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.sent[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 4px 0 0 var(--blue)}
+.note{font-size:.88rem;color:var(--mute)}
+footer{padding-bottom:40px}
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="light" aria-hidden="true"><i style="background:var(--green)"></i><i style="background:var(--amber)"></i><i style="background:var(--red)"></i></span>Crear con criterio</h1>
+  <p class="lead">Guía para usar la inteligencia artificial en trabajos creativos sin perder tu autoría ni pasar por encima del trabajo de otros. Dura unos 40 minutos y termina con una ficha lista para entregar junto a tu trabajo.</p>
+</header>
+<main>
+<nav role="tablist" aria-label="Módulos">
+  <button role="tab" aria-selected="true" data-m="m1"><b>Módulo 1</b>¿Herramienta o amenaza?</button>
+  <button role="tab" aria-selected="false" data-m="m2"><b>Módulo 2</b>¿De quién es lo que creo?</button>
+  <button role="tab" aria-selected="false" data-m="m3"><b>Módulo 3</b>Cultura panameña e IA</button>
+  <button role="tab" aria-selected="false" data-m="m4"><b>Módulo 4</b>Mi proyecto con IA</button>
+</nav>
+
+<section id="m1">
+  <h2>¿Herramienta o amenaza?</h2>
+  <p>La IA generativa ayuda a crear, pero también plantea problemas. Un estudio sobre textos creativos encontró que las historias hechas con ideas de una IA eran mejor valoradas de forma individual, pero se parecían más entre sí (Doshi y Hauser, 2024). Ayuda a cada persona y puede reducir la variedad cultural.</p>
+  <p>Nuestra respuesta tiene tres condiciones. La IA se parece más a una herramienta cuando:</p>
+  <ul>
+    <li><b>La autoría es tuya.</b> Tú diriges, decides y modificas.</li>
+    <li><b>Avisas que la usaste.</b> Eso es transparencia.</li>
+    <li><b>Respetas a otros.</b> No usas obras, estilos ni culturas ajenas sin permiso.</li>
+  </ul>
+  <p>Cuando falta alguna, se parece más a una amenaza.</p>
+  <h3>Autoevaluación</h3>
+  <div id="quiz1"></div>
+  <p class="score" id="score1" aria-live="polite"></p>
+</section>
+
+<section id="m2" hidden>
+  <h2>¿De quién es lo que creo?</h2>
+  <p>En Estados Unidos, la Oficina de Derechos de Autor concluyó en 2025 que para proteger una obra hace falta una contribución creativa humana. Escribir una instrucción, por sí solo, normalmente no alcanza; las partes que tú creas, eliges, ordenas o modificas sí pueden protegerse.</p>
+  <p>En Panamá, la Ley 64 de 2012 parte de la figura del autor como persona natural. No encontramos una norma panameña específica sobre IA generativa, así que aquí aplicamos ese criterio por analogía.</p>
+  <h3>Decide cada caso</h3>
+  <div id="quiz2"></div>
+  <p class="note">Orientación educativa, no asesoría legal. Para un caso real, consulta a un abogado.</p>
+</section>
+
+<section id="m3" hidden>
+  <h2>Cultura panameña e IA</h2>
+  <p>Las herramientas de IA aprenden de lo que abunda en internet. Las expresiones locales tienen menos presencia y, por eso, la IA puede reducirlas a estereotipos o inventar datos. Además, la Ley 20 de 2000 reconoce derechos colectivos de los pueblos indígenas sobre sus creaciones tradicionales, como las molas, así que pedir algo “al estilo mola” obliga a pensar en el consentimiento de la comunidad.</p>
+  <h3>Actividad: encuentra los errores</h3>
+  <p>Este texto es un ejemplo escrito para la actividad, de los que una IA podría producir. Toca las frases que crees que están mal y luego comprueba.</p>
+  <div id="sents"></div>
+  <button class="go" id="check3">Comprobar</button>
+  <div class="out" id="out3" hidden aria-live="polite"></div>
+</section>
+
+<section id="m4" hidden>
+  <h2>Mi proyecto con IA</h2>
+  <h3>El semáforo</h3>
+  <div class="sem">
+    <div class="g"><strong>Verde: recomendado</strong><p>Lluvia de ideas, corrección de redacción, organizar un esquema, transcripciones, subtítulos y descripciones de imágenes para accesibilidad.</p></div>
+    <div class="y"><strong>Amarillo: permitido con aviso y verificación</strong><p>Generar un borrador que luego editas a fondo, resumir fuentes (comprobando con el original), imágenes de apoyo con etiqueta de contenido generado, música con licencia clara.</p></div>
+    <div class="r"><strong>Rojo: evitar</strong><p>Presentar como propio un trabajo hecho por IA, imitar el estilo de un artista concreto, usar obras ajenas como insumo sin permiso, representar expresiones de pueblos indígenas sin su consentimiento, imitar la voz o la imagen de personas reales.</p></div>
+  </div>
+  <h3>Ficha de declaración de uso de IA</h3>
+  <form id="ficha" onsubmit="return false">
+    <label for="f_autor">Tu nombre</label><input id="f_autor" autocomplete="name">
+    <label for="f_trabajo">Título del trabajo</label><input id="f_trabajo">
+    <label for="f_herr">Herramienta y fecha de uso</label><input id="f_herr" placeholder="Ejemplo: asistente de texto, 3 de diciembre">
+    <label for="f_uso">Para qué la usaste</label>
+    <select id="f_uso"><option>Ideas</option><option>Borrador</option><option>Corrección de redacción</option><option>Imagen de apoyo</option><option>Traducción</option><option>Otro</option></select>
+    <label for="f_humano">Qué hiciste tú</label><textarea id="f_humano" placeholder="Qué decidiste, escribiste, dibujaste o cambiaste"></textarea>
+    <label for="f_verif">Cómo comprobaste los datos y las fuentes</label><textarea id="f_verif"></textarea>
+    <label for="f_der">Obras de terceros o expresiones de una comunidad, y con qué permiso</label><textarea id="f_der" placeholder="Si no usaste ninguna, escribe: ninguna"></textarea>
+    <button class="go" id="gen">Generar ficha</button><button class="go alt" id="copy" hidden>Copiar texto</button>
+  </form>
+  <div class="out" id="out4" hidden aria-live="polite"></div>
+</section>
+
+<section id="eval" hidden></section>
+</main>
+<footer class="note">
+  <p>Proyecto final, Licenciatura en Informática Aplicada a la Enseñanza e Implementación de Tecnologías, Universidad de Panamá (FIEC). Tema E. Autores: Abraham Samudio y Xavier Rodríguez.</p>
+  <p>Referencia: Doshi, A. R., y Hauser, O. P. (2024). <i>Science Advances, 10</i>(28), eadn5290. Esta guía es orientativa y no sustituye asesoría legal.</p>
+</footer>
+
+<script>
+// Pega aquí el enlace de tu Google Forms de validación (opcional).
+const FORM_URL = "";
+
+const Q1 = [
+ ["Escribes una sola instrucción y la IA genera el poema completo. ¿Quién es el autor?",["La persona, sin duda","La contribución humana es mínima, y hay que mostrar qué aportó la persona"],1,"Para proteger una obra hace falta una contribución creativa humana, y una instrucción sola normalmente no alcanza."],
+ ["Según Doshi y Hauser (2024), las historias hechas con ayuda de IA…",["Eran mejores individualmente, pero se parecían más entre sí","Eran peores y más variadas"],0,"La IA ayudó a cada persona, pero redujo la diversidad del conjunto."],
+ ["Avisar que usaste IA es…",["Una muestra de transparencia","Algo que solo hace falta si te preguntan"],0,"La transparencia es uno de los principios éticos más repetidos (UNESCO, 2021)."],
+ ["Pedirle a la IA una imagen “al estilo” de un artista vivo con nombre propio está en…",["El semáforo rojo","El semáforo verde"],0,"Imitar el estilo de un artista concreto compite con su trabajo y está en la zona roja."],
+ ["La IA funciona como herramienta cuando…",["Hay autoría humana, transparencia y respeto a otros","Es gratis y rápida"],0,"Esas son las tres condiciones de esta guía."]
+];
+const Q2 = [
+ ["Escribes un cuento a mano y usas la IA solo para corregir la ortografía.",["Se protege como obra tuya","Solo se protege una parte","No se protege"],0,"La obra es tuya; la IA solo corrigió detalles."],
+ ["Pides “dibuja un paisaje” y publicas la imagen sin cambiar nada.",["Se protege como obra tuya","Solo se protege una parte","Probablemente no se protege"],2,"Con una instrucción simple y sin cambios, la contribución humana es mínima."],
+ ["Generas una imagen con IA, la editas, la mezclas con tus propias fotos y armas un afiche.",["Se protege como obra tuya","Se protege la parte humana: tus ediciones y la selección y orden","No se protege"],1,"Pueden protegerse tus aportes: lo que creas, eliges, ordenas o modificas."]
+];
+
+function quiz(id,data,scoreEl){
+  const box=document.getElementById(id);let done=0,hits=0;
+  data.forEach((q,i)=>{
+    const d=document.createElement("div");d.className="q";
+    d.innerHTML="<p>"+(i+1)+". "+q[0]+"</p>";
+    const fb=document.createElement("p");fb.className="fb";
+    q[1].forEach((t,j)=>{
+      const b=document.createElement("button");b.className="opt";b.textContent=t;
+      b.onclick=()=>{
+        if(d.dataset.done)return;d.dataset.done=1;done++;
+        const right=j===q[2];if(right)hits++;
+        b.classList.add(right?"ok":"bad");
+        if(!right)d.querySelectorAll(".opt")[q[2]].classList.add("ok");
+        fb.textContent=(right?"Correcto. ":"No exactamente. ")+q[3];
+        if(scoreEl&&done===data.length)document.getElementById(scoreEl).textContent="Resultado: "+hits+" de "+data.length+".";
+      };
+      d.appendChild(b);
+    });
+    d.appendChild(fb);box.appendChild(d);
+  });
+}
+quiz("quiz1",Q1,"score1");quiz("quiz2",Q2,null);
+
+// Módulo 3
+const S=[
+ ["La pollera es el traje típico de toda Centroamérica.",true,"Falso. La pollera es el traje nacional de Panamá."],
+ ["El tamborito es un ritmo que llegó a Panamá desde Argentina.",true,"Falso. El tamborito es una expresión folclórica panameña, con raíces africanas, españolas e indígenas."],
+ ["La mola es un textil artesanal del pueblo guna.",false,"Correcto. Es una creación tradicional del pueblo guna."],
+ ["Cualquiera puede copiar diseños de molas y venderlos sin pedir permiso.",true,"Falso. La Ley 20 de 2000 reconoce derechos colectivos de los pueblos indígenas sobre sus creaciones tradicionales."]
+];
+const sb=document.getElementById("sents");
+S.forEach(s=>{const b=document.createElement("button");b.className="sent";b.setAttribute("aria-pressed","false");b.textContent=s[0];
+ b.onclick=()=>b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");sb.appendChild(b);});
+document.getElementById("check3").onclick=()=>{
+ const o=document.getElementById("out3");let hits=0;let txt="";
+ [...sb.children].forEach((b,i)=>{const sel=b.getAttribute("aria-pressed")==="true";const err=S[i][1];
+  if(sel===err)hits++;
+  txt+=(sel===err?"✔ ":"✘ ")+"“"+S[i][0]+"” "+S[i][2]+"\n\n";});
+ o.hidden=false;o.textContent="Acertaste "+hits+" de "+S.length+".\n\n"+txt+"Regla práctica: comprueba siempre en una fuente oficial lo que diga una IA sobre una cultura.";
+};
+
+// Módulo 4
+const gen=document.getElementById("gen"),out=document.getElementById("out4"),cp=document.getElementById("copy");
+gen.onclick=()=>{
+ const v=id=>(document.getElementById(id).value||"").trim()||"(sin completar)";
+ const t="FICHA DE DECLARACIÓN DE USO DE IA\n"+
+ "Autor/a: "+v("f_autor")+"\nTrabajo: "+v("f_trabajo")+"\nHerramienta y fecha: "+v("f_herr")+"\nUso: "+document.getElementById("f_uso").value+
+ "\nParte humana: "+v("f_humano")+"\nVerificación: "+v("f_verif")+"\nDerechos y consentimiento: "+v("f_der")+
+ "\n\nEtiqueta para tu trabajo:\nEste trabajo usó "+v("f_herr")+" para "+document.getElementById("f_uso").value.toLowerCase()+". Las decisiones finales y la parte creativa son de "+v("f_autor")+".";
+ out.hidden=false;out.textContent=t;cp.hidden=false;
+};
+cp.onclick=()=>{navigator.clipboard.writeText(out.textContent).then(()=>{cp.textContent="Copiado";setTimeout(()=>cp.textContent="Copiar texto",1800)}).catch(()=>{cp.textContent="Selecciona el texto y cópialo"});};
+
+// Pestañas
+const tabs=[...document.querySelectorAll("nav button")];
+tabs.forEach(t=>t.onclick=()=>{
+ tabs.forEach(x=>x.setAttribute("aria-selected",x===t));
+ ["m1","m2","m3","m4"].forEach(id=>document.getElementById(id).hidden=id!==t.dataset.m);
+ window.scrollTo({top:0});
+});
+if(FORM_URL){
+ const e=document.getElementById("eval");e.hidden=false;
+ e.innerHTML='<h2>Ayúdanos a mejorar la guía</h2><p>Responde cinco preguntas cortas sobre claridad, utilidad y facilidad de uso.</p><a class="go" style="display:inline-block;text-decoration:none" href="'+FORM_URL+'" target="_blank" rel="noopener">Abrir encuesta</a>';
+}
+</script>
+</body>
+</html>
